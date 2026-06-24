@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Spike Alert Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Accessibility and styling -->
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+</head>
+<body>
+    <header>
+        <h1 id="dashboard-title" tabindex="0">Sentiment Spike Alert Dashboard</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><span aria-current="page">Dashboard</span></li>
+                <li><a href="/logout" tabindex="0">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section aria-labelledby="account-section-title">
+            <h2 id="account-section-title">Account: {{ account.name }}</h2>
+            <p>User: {{ user.full_name or user.email }} (Role: {{ user.role }})</p>
+        </section>
+
+        <section aria-labelledby="alert-config-section-title">
+            <h2 id="alert-config-section-title">Alert Configuration</h2>
+            <form id="alert-config-form"
+                  hx-post="/alerts/config"
+                  hx-target="#alert-config-section"
+                  hx-swap="outerHTML"
+                  method="post"
+                  aria-describedby="alert-config-guidance">
+                <div id="alert-config-section">
+                    <label for="threshold">Threshold (negative reviews):</label>
+                    <input type="number" id="threshold" name="threshold"
+                           min="1" max="1000"
+                           value="{{ alert_config.threshold }}"
+                           {% if user.role != 'support_lead' %}disabled{% endif %}
+                           required
+                           aria-describedby="threshold-desc"
+                           tabindex="0">
+                    <span id="threshold-desc" class="visually-hidden">
+                        Number of negative reviews to trigger an alert.
+                    </span>
+
+                    <label for="time_window_minutes">Time Window (minutes):</label>
+                    <input type="number" id="time_window_minutes" name="time_window_minutes"
+                           min="5" max="1440"
+                           value="{{ alert_config.time_window_minutes }}"
+                           {% if user.role != 'support_lead' %}disabled{% endif %}
+                           required
+                           aria-describedby="window-desc"
+                           tabindex="0">
+                    <span id="window-desc" class="visually-hidden">
+                        Time window for spike detection.
+                    </span>
+
+                    <label for="min_severity">Minimum Severity:</label>
+                    <select id="min_severity" name="min_severity"
+                            {% if user.role != 'support_lead' %}disabled{% endif %}
+                            aria-describedby="severity-desc"
+                            tabindex="0">
+                        {% for sev in ['low', 'medium', 'high', 'critical'] %}
+                        <option value="{{ sev }}"
+                            {% if alert_config.min_severity == sev %}selected{% endif %}>
+                            {{ sev|capitalize }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <span id="severity-desc" class="visually-hidden">
+                        Minimum severity level for alerts.
+                    </span>
+
+                    {% if alert_config.guidance %}
+                        <div id="alert-config-guidance" class="guidance" role="note" tabindex="0">
+                            {{ alert_config.guidance }}
+                        </div>
+                    {% endif %}
+
+                    {% if user.role == 'support_lead' %}
+                        <button type="submit" class="btn btn-primary" tabindex="0">
+                            Update Configuration
+                        </button>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+        <section aria-labelledby="alert-history-section-title">
+            <h2 id="alert-history-section-title">Alert History</h2>
+            <div id="alert-history"
+                 hx-get="/alerts/history"
+                 hx-trigger="load, every 30s"
+                 hx-swap="outerHTML"
+                 role="region"
+                 aria-live="polite"
+                 tabindex="0">
+                {# Initial load fallback if HTMX fails #}
+                {% include "alert_history.html" %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; {{ now().year }} Sentiment Spike Alert System</p>
+    </footer>
+</body>
+</html>

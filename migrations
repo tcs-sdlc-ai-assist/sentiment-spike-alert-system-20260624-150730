@@ -1,0 +1,6 @@
+# This is a directory for Alembic migration scripts.
+# It should contain:
+# - env.py (Alembic environment configuration)
+# - versions/ (directory with migration scripts, e.g., 20240601_abcdef_create_tables.py)
+#
+# Alembic will manage this directory. No code is needed here.

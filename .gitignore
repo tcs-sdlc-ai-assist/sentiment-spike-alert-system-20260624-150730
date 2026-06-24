@@ -1,0 +1,98 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+*.whl
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+.env/
+.virtualenv/
+.python-version
+
+# Pytest cache
+.cache/
+.pytest_cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Flake8 and Black
+.flake8
+.black
+
+# Sentry (optional, ignore local config)
+.sentry*
+
+# SQLAlchemy/Alembic
+migrations/*.pyc
+migrations/__pycache__/
+migrations/*.pyo
+migrations/*.log
+
+# Jinja2 compiled templates
+*.jinja2c
+
+# PostgreSQL local files (if any)
+*.psql
+*.pgsql
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Test output
+test-output/
+tests/__pycache__/
+tests/*.pyc
+
+# Local environment variables
+.env
+.env.*
+
+# Miscellaneous
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.sqlite
+*.pdb

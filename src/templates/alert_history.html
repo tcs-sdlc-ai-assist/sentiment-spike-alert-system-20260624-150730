@@ -1,0 +1,59 @@
+<table class="alert-history-table" aria-describedby="alert-history-desc">
+    <caption id="alert-history-desc" class="visually-hidden">
+        List of recent sentiment spike alerts for your account.
+    </caption>
+    <thead>
+        <tr>
+            <th scope="col">Timestamp</th>
+            <th scope="col">Criteria</th>
+            <th scope="col">Review Count</th>
+            <th scope="col">Severity</th>
+            <th scope="col">Metadata</th>
+            <th scope="col">Acknowledged</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if alerts %}
+            {% for alert in alerts %}
+                <tr tabindex="0" aria-label="Alert at {{ alert.triggered_at }}">
+                    <td>
+                        <time datetime="{{ alert.triggered_at.isoformat() }}">
+                            {{ alert.triggered_at.strftime('%Y-%m-%d %H:%M:%S') }}
+                        </time>
+                    </td>
+                    <td>{{ alert.criteria }}</td>
+                    <td>{{ alert.review_count }}</td>
+                    <td>
+                        <span class="severity severity-{{ alert.severity }}"
+                              aria-label="Severity: {{ alert.severity|capitalize }}">
+                            {{ alert.severity|capitalize }}
+                        </span>
+                    </td>
+                    <td>
+                        <details>
+                            <summary>Details</summary>
+                            <ul>
+                                {% for key, value in alert.metadata.items() %}
+                                    <li><strong>{{ key|replace("_", " ")|capitalize }}:</strong> {{ value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </details>
+                    </td>
+                    <td>
+                        {% if alert.acknowledged %}
+                            <span role="status" aria-label="Acknowledged">&#x2714;</span>
+                        {% else %}
+                            <span role="status" aria-label="Not acknowledged">&#x2718;</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6" class="no-alerts" tabindex="0">
+                    No alerts have been generated for your account in the selected period.
+                </td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
